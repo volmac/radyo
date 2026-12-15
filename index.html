@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Radyo Keyif</title>
+<meta name="claude:search" content="Türkçe canlı radyo yayınlarını dinlemek için tarayıcıda çalışan oynatıcı sayfası. Radyo listesi, oynat/duraklat, önceki ve sonraki kanal, ses kontrolü ve özel yayın adresi ekleme içerir.">
+<style>
+  :root {
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    --bg: #0f1020;
+    --card: #1a1c33;
+    --card2: #232547;
+    --text: #f2f2f7;
+    --muted: #9a9cb8;
+    --accent: #e63946;
+    --accent2: #ff8fa3;
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --bg: #f3f4fa; --card: #ffffff; --card2: #eceef8;
+      --text: #1b1c2b; --muted: #666884;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    padding: 16px;
+  }
+  .app { width: 100%; max-width: 480px; }
+  h1 { font-size: 22px; margin: 8px 0 16px; text-align: center; }
+  .player {
+    background: linear-gradient(160deg, var(--card2), var(--card));
+    border-radius: 20px;
+    padding: 22px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,.25);
+  }
+  .logo {
+    width: 96px; height: 96px; margin: 0 auto 12px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, var(--accent2), var(--accent));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 34px; font-weight: 700; color: #fff;
+    transition: transform .3s;
+  }
+  .logo.playing { animation: pulse 2s infinite ease-in-out; }
+  @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+  .now { font-size: 20px; font-weight: 600; }
+  .status { color: var(--muted); font-size: 14px; margin-top: 4px; min-height: 20px; }
+  .controls { display: flex; justify-content: center; align-items: center; gap: 18px; margin: 18px 0 14px; }
+  button {
+    font: inherit; cursor: pointer; border: none; color: var(--text);
+    background: var(--card2); border-radius: 50%;
+    width: 52px; height: 52px; font-size: 20px;
+    display: inline-flex; align-items: center; justify-content: center;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button:active { transform: scale(.94); }
+  button:focus-visible { outline: 2px solid var(--accent2); outline-offset: 2px; }
+  button.main { width: 72px; height: 72px; background: var(--accent); color: #fff; font-size: 26px; }
+  .volume { display: flex; align-items: center; gap: 10px; color: var(--muted); }
+  .volume input { flex: 1; accent-color: var(--accent); }
+  .section-title { margin: 22px 4px 8px; font-size: 14px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  .list { display: flex; flex-direction: column; gap: 8px; }
+  .station {
+    background: var(--card); border: 2px solid transparent; border-radius: 14px;
+    padding: 12px 14px; display: flex; align-items: center; gap: 12px;
+    cursor: pointer; color: var(--text); text-align: left; width: 100%;
+    border-radius: 14px; height: auto; font-size: 16px; justify-content: flex-start;
+    font-family: inherit;
+  }
+  .station.active { border-color: var(--accent); }
+  .station .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--muted); flex-shrink: 0; }
+  .station.active .dot { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+  .station .name { flex: 1; }
+  .station .state { font-size: 12px; color: var(--muted); }
+  .add { display: flex; gap: 8px; margin-top: 10px; }
+  .add input {
+    flex: 1; min-width: 0; padding: 12px; border-radius: 12px;
+    border: 1px solid var(--card2); background: var(--card); color: var(--text); font: inherit; font-size: 15px;
+  }
+  .add button.text { width: auto; height: auto; border-radius: 12px; padding: 12px 16px; font-size: 15px; background: var(--accent); color: #fff; }
+  .hint { font-size: 12px; color: var(--muted); margin-top: 10px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>📻 Radyo Keyif</h1>
+
+  <div class="player">
+    <div class="logo" id="logo">📻</div>
+    <div class="now" id="nowName">Bir kanal seçin</div>
+    <div class="status" id="status">Hazır</div>
+
+    <div class="controls">
+      <button id="prev" aria-label="Önceki kanal">⏮</button>
+      <button id="playBtn" class="main" aria-label="Oynat / Duraklat">▶</button>
+      <button id="next" aria-label="Sonraki kanal">⏭</button>
+    </div>
+
+    <div class="volume">
+      <span>🔈</span>
+      <input type="range" id="volume" min="0" max="1" step="0.01" value="0.8" aria-label="Ses">
+      <span>🔊</span>
+    </div>
+  </div>
+
+  <div class="section-title">Kanallar</div>
+  <div class="list" id="list"></div>
+
+  <div class="section-title">Kendi yayın adresinizi ekleyin</div>
+  <div class="add">
+    <input type="url" id="customUrl" placeholder="https://... (.mp3, .aac veya .m3u8 yayın adresi)">
+    <button class="text" id="addBtn">Ekle</button>
+  </div>
+  <div class="hint">
+    KEYIF TV'de Turk Radyolarini dinliyorsunuz..
+  </div>
+</div>
+
+<audio id="audio" preload="none" playsinline></audio>
+
+<script>
+  // Kanal listesi: istediğiniz yayın adreslerini buraya ekleyebilir veya düzenleyebilirsiniz.
+  const stations = [
+    { name: "Power FM",  url: "https://listen.powerapp.com.tr/powerturktaptaze/abr/playlist.m3u8" },
+    { name: "Kral FM",   url: "https://ssldyg2.radyotvonline.com/smil/smil:kralfm.smil/playlist.m3u8" },
+    { name: "Metro FM",  url: "https://stream2.rtvtakip.com:7034/;" },
+    { name: "Radyo Turkuvaz",   url: "https://trkvz-radyolar.ercdn.net/radyoturkuvaz/playlist.m3u8" },
+    { name: "Baba Radyo", url: "https://babaradyo.turkhosted.com/best/babaradyo.stream/chunklist_w782058501.m3u8" },
+    { name: "Power Türk", url: "https://live.powerapp.com.tr/powerturk/abr/powerturk/256/chunks.m3u8?nimblesessionid=1322779438" },
+    { name: "Kral Pop", url: "https://ssldyg.radyotvonline.com/smil/smil:kralpop.smil/playlist.m3u8" },
+    { name: "Süper FM", url: "https://playerservices.streamtheworld.com/api/livestream-redirect/SUPER_FM_ITUNES.mp3" },
+    { name: "Joy Turk", url: "https://playerservices.streamtheworld.com/api/livestream-redirect/JOY_TURK128AAC.aac" },
+    { name: "Radio Fenomen Turk", url: "https://live.radyofenomen.com/fenomenturk/abr/playlist.m3u8" },
+    { name: "Kiraz FM", url: "https://rserver62.okeylisans.com:8214/;" },
+    { name: "TRT Radyo", url: "https://trt.radyotvonline.net/trt1" },
+    { name: "Kafa Radyo", url: "https://moondigitalmaster.radyotvonline.net/kafaradyo/playlist.m3u8" },
+    { name: "Best FM", url: "https://officialbestfm.radyotvonline.net/bestfmofficial" },
+    { name: "Alem FM", url: "https://turkmedya.radyotvonline.net/alemfmaac" },
+    { name: "Radyo Fenomen", url: "https://live.radyofenomen.com/fenomen/abr/playlist.m3u8" },
+    { name: "Kalp FM", url: "https://yayin.kalpfm.com:8080/stream" },
+    { name: "Istanbul FM", url: "https://yayin.istanbulfm.com.tr/istanbulfm/playlist.m3u8" },
+    { name: "Radyo 7", url: "http://46.20.3.250/;?type=mp3stream" },
+    { name: "Ask FM", url: "https://stream.netradyom.com/listen/askfm1/radio.mp3" },
+    { name: "Radyo Karadeniz", url: "https://dinle.radyokaradeniz.com/;" },
+    { name: "TRT FM", url: "https://rd-trtfm.medya.trt.com.tr/master.m3u8" },
+    { name: "Radyo Alaturka", url: "https://yayin.jumboserver.net:9100/stream" },
+    { name: "Damar FM", url: "https://yayin.damarfm.com:8080/;" },
+    { name: "Radyo SES", url: "https://radyoses.radyotvonline.net:8096//stream" },
+    { name: "Lokum FM", url: "http://37.247.98.9/stream/493/;" }
+  ];
+
+  const audio   = document.getElementById("audio");
+  const list    = document.getElementById("list");
+  const nowName = document.getElementById("nowName");
+  const status  = document.getElementById("status");
+  const logo    = document.getElementById("logo");
+  const playBtn = document.getElementById("playBtn");
+  const volume  = document.getElementById("volume");
+  const custom  = document.getElementById("customUrl");
+
+  let current = -1;
+  let wantPlay = false;
+
+  audio.volume = parseFloat(volume.value);
+
+  function renderList() {
+    list.innerHTML = "";
+    stations.forEach((s, i) => {
+      const b = document.createElement("button");
+      b.className = "station" + (i === current ? " active" : "");
+      b.innerHTML = `<span class="dot"></span><span class="name"></span><span class="state"></span>`;
+      b.querySelector(".name").textContent = s.name;
+      b.querySelector(".state").textContent = i === current ? (audio.paused ? "Duraklatıldı" : "Canlı") : "";
+      b.addEventListener("click", () => selectStation(i, true));
+      list.appendChild(b);
+    });
+  }
+
+  function setPlayIcon(playing) {
+    playBtn.textContent = playing ? "⏸" : "▶";
+    logo.classList.toggle("playing", playing);
+  }
+
+  function selectStation(i, play) {
+    if (i < 0 || i >= stations.length) return;
+    current = i;
+    const s = stations[i];
+    nowName.textContent = s.name;
+    if (!s.url) {
+      audio.pause();
+      audio.removeAttribute("src");
+      setPlayIcon(false);
+      renderList();
+      status.textContent = "Bu kanal burada doğrudan oynatılamıyor. Açılan sayfadan dinleyebilirsiniz.";
+      if (s.site) window.open(s.site, "_blank");
+      return;
+    }
+    audio.src = s.url;
+    audio.load();
+    renderList();
+    if (play) play_();
+    updateMediaSession(s.name);
+  }
+
+  function play_() {
+    if (current < 0) { selectStation(0, true); return; }
+    if (!stations[current].url) { selectStation(current, false); return; }
+    wantPlay = true;
+    status.textContent = "Yayın yükleniyor…";
+    audio.play().catch(err => {
+      status.textContent = "Oynatılamadı. Tekrar oynat tuşuna dokunun.";
+      wantPlay = false;
+      setPlayIcon(false);
+    });
+  }
+
+  function pause_() {
+    wantPlay = false;
+    audio.pause();
+  }
+
+  playBtn.addEventListener("click", () => {
+    if (audio.paused) play_(); else pause_();
+  });
+  document.getElementById("next").addEventListener("click", () => {
+    selectStation((current + 1 + stations.length) % stations.length, wantPlay || audio.paused === false);
+  });
+  document.getElementById("prev").addEventListener("click", () => {
+    selectStation((current - 1 + stations.length) % stations.length, wantPlay || audio.paused === false);
+  });
+
+  volume.addEventListener("input", () => { audio.volume = parseFloat(volume.value); });
+
+  document.getElementById("addBtn").addEventListener("click", () => {
+    const url = custom.value.trim();
+    if (!/^https?:\/\//i.test(url)) { status.textContent = "Lütfen geçerli bir adres girin (https:// ile başlamalı)."; return; }
+    const name = "Özel yayın " + (stations.length - 3);
+    stations.push({ name, url });
+    custom.value = "";
+    selectStation(stations.length - 1, true);
+  });
+
+  audio.addEventListener("playing", () => {
+    status.textContent = "Canlı yayın çalıyor";
+    setPlayIcon(true);
+    renderList();
+  });
+  audio.addEventListener("pause", () => {
+    if (current >= 0) status.textContent = "Duraklatıldı";
+    setPlayIcon(false);
+    renderList();
+  });
+  audio.addEventListener("waiting", () => { status.textContent = "Tampon dolduruluyor…"; });
+  audio.addEventListener("error", () => {
+    status.textContent = "Bu yayın açılamadı. Başka bir kanal deneyin.";
+    setPlayIcon(false);
+  });
+  audio.addEventListener("ended", () => { setPlayIcon(false); });
+
+  // Kilit ekranı ve Android bildirim kontrolleri
+  function updateMediaSession(title) {
+    if (!("mediaSession" in navigator)) return;
+    navigator.mediaSession.metadata = new MediaMetadata({ title, artist: "Canlı Radyo", album: "Türkçe Radyo" });
+    navigator.mediaSession.setActionHandler("play", () => play_());
+    navigator.mediaSession.setActionHandler("pause", () => pause_());
+    navigator.mediaSession.setActionHandler("nexttrack", () => document.getElementById("next").click());
+    navigator.mediaSession.setActionHandler("previoustrack", () => document.getElementById("prev").click());
+  }
+
+  renderList();
+</script>
+</body>
+</html>
