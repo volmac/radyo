@@ -71,7 +71,7 @@ def main():
     if n != 1:
         raise SystemExit("HTML içinde 'const stations' bloğu bulunamadı.")
 
-    shutil.copy(HTML, HTML.with_suffix(".yedek.html"))  # eski sürümün yedeği
+    shutil.copy(HTML, HTML.with_name(HTML.name + ".yedek.html"))  # eski sürümün yedeği
     HTML.write_text(new_text, encoding="utf-8")
     print("Tamamlandı:", HTML)
 
