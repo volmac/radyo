@@ -15,8 +15,8 @@ WANTED = [
     "Süper FM",  "Joy Turk",      "Radyo Karadeniz", "Baba Radyo",   "TRT Radyo",
     "TRT FM",    "Best FM",       "Alem FM",         "Radyo Tatlises",
     "Kalp FM",   "Slow Karadeniz","Radyo Alaturka" , "Damar FM",
-    "Kiraz FM",  "Radyo Turkuvaz","Radyo Viva",      "Istanbul FM",  "Radyo Fenomen Turk", 
-    "Ask Radyo", "Radyo SES",     "Show Radyo",      "Kafa Radyo", 
+    "Kiraz FM",  "Radyo Turkuvaz","Radyo Viva",      "Istanbul FM", 
+    "Radyo Fenomen Turk", "Radyo SES",     "Show Radyo", "Kafa Radyo", 
 ]
 
 
