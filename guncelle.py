@@ -5,7 +5,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-HTML = Path(r"C:\Radyo\index.html")
+HTML = Path(r"C:\Radyo\index")
 API = "https://all.api.radio-browser.info/json"
 HEADERS = {"User-Agent": "TurkceRadyoGuncelleyici/1.0"}
 
