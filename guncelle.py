@@ -14,8 +14,8 @@ WANTED = [
     "Power FM",  "Kral FM",       "Metro FM",        "Kral Pop",
     "Süper FM",  "Joy Turk",      "Radyo Karadeniz", "Baba Radyo",   "TRT Radyo",
     "TRT FM",    "Best FM",       "Alem FM",         "Radyo Tatlises",
-    "Kalp FM",   "Slow Türk",     "Radyo Alaturka" , "Damar FM",
-    "Kiraz FM",  "Radyo Turkuvaz","Radyo Viva",      "Istanbul FM",  "Radyo Fenomen", 
+    "Kalp FM",   "Slow Karadeniz","Radyo Alaturka" , "Damar FM",
+    "Kiraz FM",  "Radyo Turkuvaz","Radyo Viva",      "Istanbul FM",  "Radyo Fenomen Turk", 
     "Ask Radyo", "Radyo SES",     "Show Radyo",      "Kafa Radyo", 
 ]
 
