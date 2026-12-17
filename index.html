@@ -52,6 +52,7 @@
     transition: transform .3s;
   }
   .logo.playing { animation: pulse 2s infinite ease-in-out; }
+  img.logo { width: auto; max-width: 260px; height: auto; border-radius: 0; background: none; display: block; margin: 0 auto 12px; }
   @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
   .now { font-size: 20px; font-weight: 600; }
   .status { color: var(--muted); font-size: 14px; margin-top: 4px; min-height: 20px; }
@@ -93,10 +94,10 @@
 </head>
 <body>
 <div class="app">
-  <h1>📻 Radyo Keyif</h1>
+  <h1>📻 Türkçe Canlı Radyolar</h1>
 
   <div class="player">
-    <img class="logo" id="logo" src="resim/_blob/222da301f1170a824cf76fca903bdd5e" alt="Radyo Keyif" onerror="this.style.display='none'">
+    <img class="logo" id="logo" src="radyo-keyif-logo.png" alt="Radyo Keyif" onerror="this.style.display='none'">
     <div class="now" id="nowName">Bir kanal seçin</div>
     <div class="status" id="status">Hazır</div>
 
@@ -122,41 +123,41 @@
     <button class="text" id="addBtn">Ekle</button>
   </div>
   <div class="hint">
-    KEYIF TV'de Turk Radyolarini dinliyorsunuz..
+    Keyif TV sizin kanaliniz.
   </div>
 </div>
 
 <audio id="audio" preload="none" playsinline></audio>
 
 <script>
-  // Kanal listesi: istediğiniz yayın adreslerini buraya ekleyebilir veya düzenleyebilirsiniz.
+   // Kanal listesi: istediğiniz yayın adreslerini buraya ekleyebilir veya düzenleyebilirsiniz.
   const stations = [
-    { name: "Power FM",  url: "https://listen.powerapp.com.tr/powerturktaptaze/abr/playlist.m3u8" },
-    { name: "Kral FM",   url: "https://ssldyg2.radyotvonline.com/smil/smil:kralfm.smil/playlist.m3u8" },
-    { name: "Metro FM",  url: "https://stream2.rtvtakip.com:7034/;" },
-    { name: "Radyo Turkuvaz",   url: "https://trkvz-radyolar.ercdn.net/radyoturkuvaz/playlist.m3u8" },
-    { name: "Baba Radyo", url: "https://babaradyo.turkhosted.com/best/babaradyo.stream/chunklist_w782058501.m3u8" },
-    { name: "Slow Karadeniz", url: "https://dinle.slowkaradenizfm.com:9578/;" },
+    { name: "Power FM", url: "", site: "https://www.google.com/search?q=Power+FM+canl%C4%B1+yay%C4%B1n" },
+    { name: "Kral FM", url: "https://dygedge2.radyotvonline.net/kralfm/playlist.m3u8" },
+    { name: "Metro FM", url: "https://playerservices.streamtheworld.com/api/livestream-redirect/METRO_FM_SC?" },
     { name: "Kral Pop", url: "https://ssldyg.radyotvonline.com/smil/smil:kralpop.smil/playlist.m3u8" },
-    { name: "Süper FM", url: "https://playerservices.streamtheworld.com/api/livestream-redirect/SUPER_FM_ITUNES.mp3" },
-    { name: "Joy Turk", url: "https://playerservices.streamtheworld.com/api/livestream-redirect/JOY_TURK128AAC.aac" },
-    { name: "Radio Fenomen Turk", url: "https://live.radyofenomen.com/fenomenturk/abr/playlist.m3u8" },
-    { name: "Kiraz FM", url: "https://rserver62.okeylisans.com:8214/;" },
+    { name: "Süper FM", url: "https://playerservices.streamtheworld.com/api/livestream-redirect/SUPER2_SC?/" },
+    { name: "Joy Turk", url: "https://playerservices.streamtheworld.com/api/livestream-redirect/JOY_TURK_SC?/" },
+    { name: "Radyo Karadeniz", url: "https://radyomar.80.yayin.com.tr/;" },
+    { name: "Baba Radyo", url: "https://babaradyo.turkhosted.com/best/babaradyo.stream/playlist.m3u8" },
     { name: "TRT Radyo", url: "https://trt.radyotvonline.net/trt1" },
-    { name: "Kafa Radyo", url: "https://moondigitalmaster.radyotvonline.net/kafaradyo/playlist.m3u8" },
-    { name: "Best FM", url: "https://officialbestfm.radyotvonline.net/bestfmofficial" },
+    { name: "TRT FM", url: "https://trt.radyotvonline.net/trtfm" },
+    { name: "Best FM", url: "https://ssldyg.radyotvonline.com/best/bestfm.stream/playlist.m3u8" },
     { name: "Alem FM", url: "https://turkmedya.radyotvonline.net/alemfmaac" },
-    { name: "Radyo Viva", url: "https://radyoviva.radyotvonline.net/radyovivaaac" },
-    { name: "Kalp FM", url: "https://yayin.kalpfm.com:8080/stream" },
-    { name: "Istanbul FM", url: "https://yayin.istanbulfm.com.tr/istanbulfm/playlist.m3u8" },
-    { name: "Radyo Tatlises", url: "https://sslyayin.radyoyayini.com:7009/;" },
-    { name: "Ask FM", url: "https://stream.netradyom.com/listen/askfm1/radio.mp3" },
-    { name: "Radyo Karadeniz", url: "https://dinle.radyokaradeniz.com/;" },
-    { name: "TRT FM", url: "https://rd-trtfm.medya.trt.com.tr/master.m3u8" },
+    { name: "Radyo Tatlises", url: "", site: "https://www.google.com/search?q=Radyo+Tatlises+canl%C4%B1+yay%C4%B1n" },
+    { name: "Kalp FM", url: "https://yayin.kalpfm.com:8080/" },
+    { name: "Slow Karadeniz", url: "", site: "https://www.google.com/search?q=Slow+Karadeniz+canl%C4%B1+yay%C4%B1n" },
     { name: "Radyo Alaturka", url: "https://yayin.jumboserver.net:9100/stream" },
-    { name: "Damar FM", url: "https://yayin.damarfm.com:8080/;" },
-    { name: "Radyo SES", url: "https://radyoses.radyotvonline.net:8096//stream" },
-    { name: "Show Radyo", url: "https://showradyo.radyotvonline.net/showradyoaac" }
+    { name: "Damar FM", url: "https://stream.zeno.fm/0mhfv2bgkf9uv" },
+    { name: "Kiraz FM", url: "", site: "https://www.google.com/search?q=Kiraz+FM+canl%C4%B1+yay%C4%B1n" },
+    { name: "Radyo Turkuvaz", url: "https://trkvz-radyolar.ercdn.net/radyoturkuvaz/playlist.m3u8" },
+    { name: "Radyo Viva", url: "https://edge1.radyotvonline.net/shoutcast/play/radyoviva" },
+    { name: "Istanbul FM", url: "https://yayin.istanbulfm.com.tr/istanbulfm/playlist.m3u8" },
+    { name: "Radyo Fenomen", url: "https://live.radyofenomen.com/fenomen/128/icecast.audio" },
+    { name: "Ask Radyo", url: "", site: "https://www.google.com/search?q=Ask+Radyo+canl%C4%B1+yay%C4%B1n" },
+    { name: "Radyo SES", url: "", site: "https://www.google.com/search?q=Radyo+SES+canl%C4%B1+yay%C4%B1n" },
+    { name: "Show Radyo", url: "https://sslyayin.netyayin.net:6065/" },
+    { name: "Kafa Radyo", url: "https://moondigitalmaster.radyotvonline.net/kafaradyo/playlist.m3u8" }
   ];
 
   const audio   = document.getElementById("audio");
@@ -281,3 +282,4 @@
 </script>
 </body>
 </html>
+
