@@ -11,7 +11,7 @@ HEADERS = {"User-Agent": "TurkceRadyoGuncelleyici/1.0"}
 
 # Güncellenmesini istediğiniz kanallar (isimler)
 WANTED = [
-    "Power FM",  "Kral FM",       "Metro FM",        "Kral Pop",
+    "Power FM",         "Metro FM",      
     "Süper FM",  "Joy Turk",      "Radyo Karadeniz", "Baba Radyo",   "TRT Radyo",
     "TRT FM",    "Best FM",       "Alem FM",         "Radyo Tatlises",
     "Kalp FM",   "Slow Karadeniz","Radyo Alaturka" , "Damar FM",
