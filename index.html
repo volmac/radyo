@@ -241,8 +241,8 @@
   document.getElementById("addBtn").addEventListener("click", () => {
     const url = custom.value.trim();
     if (!/^https?:\/\//i.test(url)) { status.textContent = "Lütfen geçerli bir adres girin (https:// ile başlamalı)."; return; }
-    const name = "Özel yayın " + (stations.length - 3);
-    stations.push({ name, url });
+    const name = "Özel yayın " + (stations.filter(s => s.custom).length + 1);
+    stations.push({ name, url, custom: true });
     custom.value = "";
     selectStation(stations.length - 1, true);
   });
