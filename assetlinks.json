@@ -4,7 +4,7 @@
     "target": {
       "namespace": "android_app",
       "package_name": "com.keyiftv.radyokeyif",
-      "sha256_cert_fingerprints": ["BURAYA_SHA256_PARMAK_IZI"]
+      "sha256_cert_fingerprints": ["SHA1: 34:FA:67:A9:12:8C:C7:28:A0:92:77:A1:CA:E0:4A:8E:58:2C:57:B8"]
     }
   }
 ]
