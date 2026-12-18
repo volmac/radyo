@@ -1,0 +1,13 @@
+Bu iki satırı index.html dosyasının <head> bölümüne ekleyin (</head> etiketinden hemen önce):
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f1020">
+<link rel="apple-touch-icon" href="icon-192.png">
+
+Bu bloğu index.html dosyasının en altına, </body> etiketinden hemen önce ekleyin:
+
+<script>
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js");
+  }
+</script>
