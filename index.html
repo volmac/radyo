@@ -260,7 +260,7 @@
     setPlayIcon(false);
     renderList();
   });
-  audio.addEventListener("waiting", () => { status.textContent = "Tampon dolduruluyor…"; });
+  audio.addEventListener("waiting", () => { status.textContent = "Canli yayin dolduruluyor…"; });
   audio.addEventListener("error", () => {
     status.textContent = "Bu yayın açılamadı. Başka bir kanal deneyin.";
     setPlayIcon(false);
@@ -270,7 +270,7 @@
   // Kilit ekranı ve Android bildirim kontrolleri
   function updateMediaSession(title) {
     if (!("mediaSession" in navigator)) return;
-    navigator.mediaSession.metadata = new MediaMetadata({ title, artist: "Canlı Radyo", album: "Türkçe Radyo" });
+    navigator.mediaSession.metadata = new MediaMetadata({ title, artist: "Radyo Keyif", album: "Canli Radyo" });
     navigator.mediaSession.setActionHandler("play", () => play_());
     navigator.mediaSession.setActionHandler("pause", () => pause_());
     navigator.mediaSession.setActionHandler("nexttrack", () => document.getElementById("next").click());
