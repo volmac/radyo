@@ -121,7 +121,7 @@
 
   <div class="section-title">Kendi yayın adresinizi ekleyin</div>
   <div class="add">
-    <input type="url" id="customUrl" placeholder="https://... (.mp3, .aac veya .m3u8 yayın adresi)">
+    <input type="url" id="customUrl" placeholder="https://... (.mp3, .aac veya .m3u8 yayın adresi girin)">
     <button class="text" id="addBtn">Ekle</button>
   </div>
   <div class="hint">
@@ -259,7 +259,7 @@
     setPlayIcon(false);
     renderList();
   });
-  audio.addEventListener("waiting", () => { status.textContent = "Canli yayin dolduruluyor…"; });
+  audio.addEventListener("waiting", () => { status.textContent = "Canlı yayin dolduruluyor…"; });
   audio.addEventListener("error", () => {
     status.textContent = "Bu yayın açılamadı. Başka bir kanal deneyin.";
     setPlayIcon(false);
@@ -269,7 +269,7 @@
   // Kilit ekranı ve Android bildirim kontrolleri
   function updateMediaSession(title) {
     if (!("mediaSession" in navigator)) return;
-    navigator.mediaSession.metadata = new MediaMetadata({ title, artist: "Radyo Keyif", album: "Canli Radyo" });
+    navigator.mediaSession.metadata = new MediaMetadata({ title, artist: "Radyo Keyif", album: "Canlı Radyo" });
     navigator.mediaSession.setActionHandler("play", () => play_());
     navigator.mediaSession.setActionHandler("pause", () => pause_());
     navigator.mediaSession.setActionHandler("nexttrack", () => document.getElementById("next").click());
@@ -283,8 +283,7 @@
     navigator.serviceWorker.register("sw.js");
   }
 </script>  
-<script data-goatcounter="https://radyokeyif.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js">
+<script data-goatcounter="https://radyokeyif.goatcounter.com/count"async src="//gc.zgo.at/count.js">
 </script>
 </body>
 </html>
